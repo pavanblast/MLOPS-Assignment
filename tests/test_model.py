@@ -2,8 +2,10 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
-from src.preprocessing import build_preprocessor
+
 from src.config import FEATURES
+from src.preprocessing import build_preprocessor
+
 
 def make_tiny_data():
     rows = []

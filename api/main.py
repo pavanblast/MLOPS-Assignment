@@ -3,11 +3,12 @@ import logging
 import os
 from pathlib import Path
 from typing import Literal
+
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Request
-from pydantic import BaseModel, Field
 from prometheus_fastapi_instrumentator import Instrumentator
+from pydantic import BaseModel, Field
 
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO"),

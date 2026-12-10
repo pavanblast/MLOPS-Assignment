@@ -1,29 +1,43 @@
 """Train, compare, evaluate, track and persist classification pipelines."""
 import json
 import warnings
-import mlflow
-import mlflow.sklearn
+
 import joblib
 import matplotlib
+import mlflow
+import mlflow.sklearn
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
-    accuracy_score, precision_score, recall_score, f1_score,
-    roc_auc_score, confusion_matrix, classification_report,
-    ConfusionMatrixDisplay, RocCurveDisplay
+    ConfusionMatrixDisplay,
+    RocCurveDisplay,
+    accuracy_score,
+    classification_report,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
 )
-from sklearn.model_selection import train_test_split, StratifiedKFold, GridSearchCV
+from sklearn.model_selection import GridSearchCV, StratifiedKFold, train_test_split
 from sklearn.pipeline import Pipeline
 
 from src.config import (
-    RAW_DATA_PATH, MODEL_PATH, METRICS_PATH, ARTIFACT_DIR, REPORT_DIR,
-    FEATURES, TARGET_COLUMN, RANDOM_STATE
+    ARTIFACT_DIR,
+    FEATURES,
+    METRICS_PATH,
+    MODEL_PATH,
+    RANDOM_STATE,
+    RAW_DATA_PATH,
+    REPORT_DIR,
+    TARGET_COLUMN,
 )
 from src.data import download_dataset
 from src.preprocessing import build_preprocessor
+
 
 def load_data():
     if not RAW_DATA_PATH.exists():
@@ -108,7 +122,7 @@ def main():
         "test_roc_auc": float(roc_auc_score(y_test, y_score)),
         "classification_report": classification_report(y_test, y_pred, output_dict=True, zero_division=0),
         "model_comparison": comparison,
-        "test_rows": int(len(y_test)),
+        "test_rows": len(y_test),
         "random_state": RANDOM_STATE
     }
     joblib.dump({"model": model, "features": FEATURES, "selected_model": best_name}, MODEL_PATH)

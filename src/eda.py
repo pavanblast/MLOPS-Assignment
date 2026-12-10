@@ -1,11 +1,15 @@
 """Reproducible exploratory data analysis and plots."""
 import json
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import seaborn as sns
 import pandas as pd
+import seaborn as sns
+
 from src.config import RAW_DATA_PATH, REPORT_DIR, TARGET_COLUMN
+
 
 def run_eda(input_path=RAW_DATA_PATH):
     REPORT_DIR.mkdir(parents=True, exist_ok=True)

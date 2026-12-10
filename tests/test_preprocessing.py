@@ -1,7 +1,9 @@
 import numpy as np
 import pandas as pd
-from src.preprocessing import build_preprocessor
+
 from src.config import FEATURES
+from src.preprocessing import build_preprocessor
+
 
 def sample_frame():
     return pd.DataFrame([{

@@ -1,8 +1,11 @@
 """Download and validate the UCI Heart Disease data."""
 from pathlib import Path
+
 import pandas as pd
 from ucimlrepo import fetch_ucirepo
+
 from src.config import RAW_DATA_PATH
+
 
 def download_dataset(output_path: Path = RAW_DATA_PATH) -> pd.DataFrame:
     """Fetch UCI dataset 45 and save the Cleveland processed records as CSV.
