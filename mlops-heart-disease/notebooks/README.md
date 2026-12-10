@@ -1,0 +1,1 @@
+Run `python -m src.eda` to generate the EDA figures and summary. You may create a Jupyter notebook that imports `src.data`, `src.eda`, and displays the generated plots. The code is kept in importable Python modules so CI and local execution use the same implementation.

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+mlruns/
+data/heart_disease.csv
+artifacts/*.joblib
+artifacts/metrics.json
+reports/*.png
+reports/eda_summary.json
+.DS_Store
